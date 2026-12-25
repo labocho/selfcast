@@ -7,8 +7,8 @@ module ApplicationHelper
   end
 
   def icon(name, size = nil)
-    # large, 2x, 3x, 4x are available for size
-    size = "icon-#{size}" if size
-    content_tag("i", "", class: ["icon-#{name}", size].compact) + " ".html_safe
+    # lg, 2x, 3x, 4x, 5x are available for size
+    size = "fa-#{size}" if size
+    content_tag("i", "", class: ["fa", "fa-#{name}", size].compact) + " ".html_safe
   end
 end
