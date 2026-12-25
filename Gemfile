@@ -21,7 +21,6 @@ gem "devise", "~> 5.0"
 # Assets
 # ----------------------------------------
 gem "jquery-rails"
-gem "mediaelement_rails"
 gem "sprockets-rails"
 
 # Views
@@ -38,28 +37,18 @@ gem "fog-aws"
 
 # Debug
 # ----------------------------------------
-gem "exception_notification", "~> 2.6.1"
 gem "bugsnag", "~> 6.8"
 gem "lograge"
 
 group :development do
-  gem "listen"
   gem "rubocop", require: false
-  gem "spring"
   gem "web-console"
 end
 
 group :development, :test do
-  gem "ci_reporter"
-  gem "database_cleaner"
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"
   gem "dotenv-rails"
-  gem "launchy"
-  gem "machinist"
   gem "rails-controller-testing"
   gem "rspec-activemodel-mocks" # to use stub_model
   gem "rspec-rails"
-  gem "simplecov", require: false
-  gem "simplecov-rcov", require: false
-  gem "turnip"
 end

@@ -13,5 +13,4 @@
 //= require jquery
 //= require jquery_ujs
 //= require bootstrap3
-//= require mediaelement_rails
 //= require_tree .
