@@ -12,7 +12,7 @@ gem "pg", "~> 1.6"
 # Deploy
 # ----------------------------------------
 gem "bootsnap", require: false
-gem "thin"
+gem "puma"
 
 # Auth
 # ----------------------------------------
@@ -22,7 +22,6 @@ gem "devise", "~> 5.0"
 # ----------------------------------------
 gem "jquery-rails"
 gem "mediaelement_rails"
-gem "rails_serve_static_assets", group: :production
 gem "sprockets-rails"
 
 # Views
