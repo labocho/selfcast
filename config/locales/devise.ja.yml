@@ -1,0 +1,68 @@
+ja:
+  activerecord:
+    attributes:
+      user:
+        email: "メールアドレス"
+        password: "パスワード"
+  devise:
+    confirmations:
+      confirmed: "メールアドレスを確認しました。"
+      send_instructions: "メールアドレスの確認方法を記載したメールを数分以内にお送りします。"
+      send_paranoid_instructions: "メールアドレスが登録されている場合、確認方法を記載したメールを数分以内にお送りします。"
+    failure:
+      already_authenticated: "すでにログインしています。"
+      inactive: "アカウントがまだ有効になっていません。"
+      invalid: "%{authentication_keys}またはパスワードが違います。"
+      locked: "アカウントがロックされています。"
+      last_attempt: "あと 1 回失敗するとアカウントがロックされます。"
+      not_found_in_database: "%{authentication_keys}またはパスワードが違います。"
+      timeout: "セッションの有効期限が切れました。もう一度ログインしてください。"
+      unauthenticated: "ログインしてください。"
+      unconfirmed: "メールアドレスの確認が必要です。"
+    mailer:
+      confirmation_instructions:
+        subject: "メールアドレスの確認"
+      reset_password_instructions:
+        subject: "パスワードの再設定"
+      unlock_instructions:
+        subject: "アカウントのロック解除"
+      email_changed:
+        subject: "メールアドレスの変更"
+      password_change:
+        subject: "パスワードの変更"
+    omniauth_callbacks:
+      failure: "%{kind} アカウントで認証できませんでした(理由: %{reason})。"
+      success: "%{kind} アカウントで認証しました。"
+    passwords:
+      no_token: "このページにはパスワード再設定メールのリンクからアクセスしてください。リンクから来た場合は、URL が途中で切れていないか確認してください。"
+      send_instructions: "パスワードの再設定方法を記載したメールを数分以内にお送りします。"
+      send_paranoid_instructions: "メールアドレスが登録されている場合、パスワード再設定用のメールを数分以内にお送りします。"
+      updated: "パスワードを変更し、ログインしました。"
+      updated_not_active: "パスワードを変更しました。"
+    registrations:
+      destroyed: "アカウントを削除しました。ご利用ありがとうございました。"
+      signed_up: "アカウントを登録しました。"
+      signed_up_but_inactive: "アカウントを登録しましたが、まだ有効になっていないためログインできません。"
+      signed_up_but_locked: "アカウントを登録しましたが、ロックされているためログインできません。"
+      signed_up_but_unconfirmed: "確認用のリンクを記載したメールを送信しました。リンクを開いてアカウントを有効にしてください。"
+      update_needs_confirmation: "アカウントを更新しました。新しいメールアドレスの確認が必要です。確認メールのリンクを開いてください。"
+      updated: "アカウントを更新しました。"
+      updated_but_not_signed_in: "アカウントを更新しました。パスワードが変更されたため、もう一度ログインしてください。"
+    sessions:
+      signed_in: "ログインしました。"
+      signed_out: "ログアウトしました。"
+      already_signed_out: "ログアウトしました。"
+    unlocks:
+      send_instructions: "アカウントのロック解除方法を記載したメールを数分以内にお送りします。"
+      send_paranoid_instructions: "アカウントが存在する場合、ロック解除方法を記載したメールを数分以内にお送りします。"
+      unlocked: "アカウントのロックを解除しました。ログインしてください。"
+  errors:
+    messages:
+      already_confirmed: "はすでに確認済みです。ログインしてください"
+      confirmation_period_expired: "は %{period}以内に確認する必要があります。もう一度確認メールを請求してください"
+      expired: "の有効期限が切れました。もう一度請求してください"
+      not_found: "は見つかりませんでした"
+      not_locked: "はロックされていません"
+      not_saved:
+        one: "エラーがあるため%{resource}を保存できませんでした:"
+        other: "%{count} 件のエラーがあるため%{resource}を保存できませんでした:"

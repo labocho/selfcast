@@ -11,6 +11,7 @@ describe "Channels" do
       post user_session_path, params: {user: {email: user.email, password: "opensesame"}}
       get channels_path
       expect(response).to have_http_status(:ok)
+      expect(response.body).to include("ログインしました。")
     end
   end
 
