@@ -31,6 +31,13 @@ describe "Channels" do
       expect(doc.at_xpath("//item/description").text.strip).to eq("a &lt;b&gt;<br/>c")
     end
 
+    it "renders a feed for a channel without items" do
+      empty = Channel.create!(title: "empty")
+      get channel_feed_path(empty, auth_token: user.authentication_token)
+      expect(response).to have_http_status(:ok)
+      expect(Nokogiri::XML(response.body, &:strict).xpath("//item")).to be_empty
+    end
+
     it "rejects a wrong token" do
       get channel_feed_path(channel, auth_token: "wrong")
       expect(response).to have_http_status(:unauthorized)
