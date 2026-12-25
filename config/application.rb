@@ -16,7 +16,7 @@ module Selfcast
       g.javascripts false
     end
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 5.1
+    config.load_defaults 8.1
 
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
@@ -45,7 +45,7 @@ module Selfcast
         "user_agent" => event.payload[:user_agent],
         "user_id" => event.payload[:user_id],
         "params" => params,
-        "time" => event.time.to_i,
+        "time" => Time.now.to_i,
       }
     }
 

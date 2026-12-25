@@ -109,9 +109,9 @@ describe ItemsController do
         item = Item.create! valid_attributes
         # Assuming there are no other items in the database, this
         # specifies that the Item created on the previous line
-        # receives the :update_attributes message with whatever params are
+        # receives the :update message with whatever params are
         # submitted in the request.
-        Item.any_instance.should_receive(:update_attributes).with(ActionController::Parameters.new("title" => "").permit!)
+        Item.any_instance.should_receive(:update).with(ActionController::Parameters.new("title" => "").permit!)
         put :update, params: @params.merge(id: item, item: { "title" => "" }), session: valid_session
       end
 

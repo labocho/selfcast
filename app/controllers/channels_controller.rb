@@ -53,7 +53,7 @@ class ChannelsController < ApplicationController
         format.json { render json: @channel, status: :created, location: @channel }
       else
         format.html { render action: "new" }
-        format.json { render json: @channel.errors, status: :unprocessable_entity }
+        format.json { render json: @channel.errors, status: :unprocessable_content }
       end
     end
   end
@@ -64,12 +64,12 @@ class ChannelsController < ApplicationController
     @channel = Channel.find(params[:id])
 
     respond_to do |format|
-      if @channel.update_attributes(channel_params)
+      if @channel.update(channel_params)
         format.html { redirect_to @channel, notice: "Channel was successfully updated." }
         format.json { head :no_content }
       else
         format.html { render action: "edit" }
-        format.json { render json: @channel.errors, status: :unprocessable_entity }
+        format.json { render json: @channel.errors, status: :unprocessable_content }
       end
     end
   end

@@ -1,35 +1,29 @@
 source "https://rubygems.org"
-ruby "2.5.1"
+ruby "4.0.10"
 
 # Core
 # ----------------------------------------
-gem "rails", "~> 5.2.4"
+gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 
 # Database
 # ----------------------------------------
-gem "pg", "< 1.0.0"
+gem "pg", "~> 1.6"
 
 # Deploy
 # ----------------------------------------
-gem "bootsnap"
+gem "bootsnap", require: false
 gem "thin"
 
 # Auth
 # ----------------------------------------
-gem "devise"
+gem "devise", "~> 5.0"
 
 # Assets
 # ----------------------------------------
-gem "coffee-rails"
 gem "jquery-rails"
-gem "less-rails"
 gem "mediaelement_rails"
 gem "rails_serve_static_assets", group: :production
-gem "sass-rails"
-gem "sprockets", "< 4"
-gem "therubyracer", platforms: :ruby
-gem "twitter-bootstrap-rails", git: "https://github.com/seyhunak/twitter-bootstrap-rails.git", branch: "bootstrap3"
-gem "uglifier"
+gem "sprockets-rails"
 
 # Views
 # ----------------------------------------
@@ -39,9 +33,9 @@ gem "rails-i18n"
 
 # Model
 # ----------------------------------------
-gem "carrierwave"
-gem "fog-aws"
 gem "aws-sdk-s3", "~> 1"
+gem "carrierwave", "~> 3.1"
+gem "fog-aws"
 
 # Debug
 # ----------------------------------------
@@ -50,16 +44,16 @@ gem "bugsnag", "~> 6.8"
 gem "lograge"
 
 group :development do
-  gem "rubocop"
-  gem "spring"
-  gem "web-console", "~> 2.0"
   gem "listen"
+  gem "rubocop", require: false
+  gem "spring"
+  gem "web-console"
 end
 
 group :development, :test do
-  gem "byebug"
   gem "ci_reporter"
   gem "database_cleaner"
+  gem "debug", platforms: %i[mri windows], require: "debug/prelude"
   gem "dotenv-rails"
   gem "launchy"
   gem "machinist"

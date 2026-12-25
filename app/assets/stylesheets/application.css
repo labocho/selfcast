@@ -10,5 +10,6 @@
  *
  *= require_self
  *= require mediaelement_rails
+ *= require bootstrap3
  *= require_tree .
  */

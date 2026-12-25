@@ -17,6 +17,13 @@ class BaseUploader < CarrierWave::Uploader::Base
     "uploads/#{model.class.to_s.underscore}/#{mounted_as}/#{model.id}"
   end
 
+  # CarrierWave 3 asks S3 whether the file exists when checking blank?/present?.
+  # Items are created before the file is uploaded with a presigned URL, so only
+  # look at whether a file name is recorded.
+  def blank?
+    file.is_a?(CarrierWave::Storage::Fog::File) ? false : super
+  end
+
   # Provide a default URL as a default if there hasn't been a file uploaded:
   # def default_url
   #   # For Rails 3.1+ asset pipeline compatibility:

@@ -107,9 +107,9 @@ describe ChannelsController do
         channel = Channel.create! valid_attributes
         # Assuming there are no other channels in the database, this
         # specifies that the Channel created on the previous line
-        # receives the :update_attributes message with whatever params are
+        # receives the :update message with whatever params are
         # submitted in the request.
-        Channel.any_instance.should_receive(:update_attributes).with(ActionController::Parameters.new("title" => "MyString").permit!)
+        Channel.any_instance.should_receive(:update).with(ActionController::Parameters.new("title" => "MyString").permit!)
         put :update, params: {id: channel.to_param, channel: { "title" => "MyString" }}, session: valid_session
       end
 

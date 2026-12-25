@@ -28,7 +28,7 @@ class ApplicationController < ActionController::Base
 
   def append_info_to_payload(payload)
     super
-    payload[:session_id] = session.id
+    payload[:session_id] = session.id&.to_s
     payload[:user_id] = current_user.try(:id)
     payload[:remote_ip] = request.remote_ip
     payload[:user_agent] = request.user_agent

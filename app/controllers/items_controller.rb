@@ -29,7 +29,7 @@ class ItemsController < ApplicationController
 
   def download
     @item = Item.find(params[:id])
-    redirect_to @item.content.url
+    redirect_to @item.content.url, allow_other_host: true
   end
 
   # GET /items/new
@@ -59,7 +59,7 @@ class ItemsController < ApplicationController
         format.json { render json: @item, status: :created, location: channel_item_path(@channel, @item) }
       else
         format.html { render action: "new" }
-        format.json { render json: @item.errors, status: :unprocessable_entity }
+        format.json { render json: @item.errors, status: :unprocessable_content }
       end
     end
   end
@@ -70,12 +70,12 @@ class ItemsController < ApplicationController
     @item = Item.find(params[:id])
 
     respond_to do |format|
-      if @item.update_attributes(item_params)
+      if @item.update(item_params)
         format.html { redirect_to channel_item_path(@channel, @item), notice: "Item was successfully updated." }
         format.json { head :no_content }
       else
         format.html { render action: "edit" }
-        format.json { render json: @item.errors, status: :unprocessable_entity }
+        format.json { render json: @item.errors, status: :unprocessable_content }
       end
     end
   end
@@ -96,7 +96,7 @@ class ItemsController < ApplicationController
     @item = Item.find(params[:item_id])
 
     if stale?(@item)
-      redirect_to @item.content.url, status:302
+      redirect_to @item.content.url, allow_other_host: true
     end
   end
 
