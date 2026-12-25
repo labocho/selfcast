@@ -15,19 +15,9 @@ class ItemQuery
   end
 
   def search(scope = Item)
-    if keywords
-      scope.where(build_condition)
-    else
-      scope
+    keywords.to_s.split.inject(scope) do |result, keyword|
+      pattern = "%#{ActiveRecord::Base.sanitize_sql_like(keyword)}%"
+      result.where("title LIKE :pattern OR description LIKE :pattern", pattern: pattern)
     end
-  end
-
-  private
-  def build_condition
-    keywords.split(" ").map{|kw|
-      "%" + kw.strip.gsub(/!/, "!!").gsub(/%/, "!%").gsub(/_/, "!_") + "%"
-    }.map{|pattern|
-      "(title LIKE '#{pattern}' OR description LIKE '#{pattern}')"
-    }.join(" AND ")
   end
 end
