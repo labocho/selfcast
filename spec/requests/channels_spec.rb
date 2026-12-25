@@ -35,5 +35,10 @@ describe "Channels" do
       get channel_feed_path(channel, auth_token: "wrong")
       expect(response).to have_http_status(:unauthorized)
     end
+
+    it "rejects Overcast" do
+      get channel_feed_path(channel, auth_token: user.authentication_token), headers: {"User-Agent" => "Overcast/3.0"}
+      expect(response).to have_http_status(:forbidden)
+    end
   end
 end

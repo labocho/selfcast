@@ -22,7 +22,7 @@ class ApplicationController < ActionController::Base
 
   def reject_overcast
     if request.user_agent =~ /^Overcast\//
-      render text: "403 Forbidden", status: 403
+      render plain: "403 Forbidden", status: :forbidden
     end
   end
 
